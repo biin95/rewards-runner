@@ -54,10 +54,13 @@ jobs:
               "tasks_total": None,
               "runtime_min": grab(r'runtimeMinutes=([\d.]+)'),
               "status": grab(r'RUN-END.*?status=(\w+)') or 'unknown',
+              "reason": grab(r'\[ACCOUNT-END\][^\n]*?reason="([^"]*)"'),
           }
           inc = grab(r'activities:\s*\d+ completed,\s*(\d+) incomplete')
           if inc is not None and data["tasks_total"] is None and data["tasks_done"] is not None:
               data["tasks_total"] = str(int(data["tasks_done"]) + int(inc))
+          data["tasks_incomplete"] = inc
+          data["tasks_unavailable"] = grab(r'activities:\s*\d+ completed,\s*\d+ incomplete,\s*(\d+) unavailable')
           json.dump(data, open('data.json', 'w'), ensure_ascii=False)
           print(json.dumps(data, ensure_ascii=False))
           PYEOF
