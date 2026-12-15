@@ -24,11 +24,11 @@
         "doAppPromotions": true,
         "doDesktopSearch": true,
         "doMobileSearch": false,
-        "doBonusSearches": true,
+        "doBonusSearches": false,
         "doDailyCheckIn": true,
         "doReadToEarn": true,
         "doActivateSearchPerk": false,
-        "doVisualSearch": true
+        "doVisualSearch": false
     },
     "activities": {
         "urlReward": true,
@@ -63,10 +63,10 @@
     },
     "experimental": {
         "blockMedia": false,
-        "edgeBrowsing": true,
-        "browserSearchApiReport": true
+        "edgeBrowsing": false,
+        "browserSearchApiReport": false
     },
-    "debugLogs": true,
+    "debugLogs": false,
     "consoleLogFilter": {
         "enabled": false,
         "mode": "whitelist",
